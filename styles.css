@@ -1223,19 +1223,29 @@ h3 {
     display: none;
   }
 
+  .hero {
+    min-height: auto;
+    overflow: visible;
+    display: flex;
+    flex-direction: column;
+  }
+
   .hero-inner {
     width: min(calc(100% - 28px), var(--content));
-    padding: 132px 0 150px;
+    padding: 140px 0 40px;
+    align-content: start;
+    min-height: auto;
+    flex: 1;
   }
 
   h1 {
     max-width: 100%;
-    font-size: clamp(3.35rem, 14vw, 4.35rem);
+    font-size: clamp(2.4rem, 14vw, 4.35rem);
     line-height: 0.98;
   }
 
   h2 {
-    font-size: clamp(3.05rem, 14vw, 4.2rem);
+    font-size: clamp(2.2rem, 14vw, 4.2rem);
   }
 
   .hero-copy p:not(.eyebrow) {
@@ -1254,14 +1264,29 @@ h3 {
 
   .director-card {
     padding: 20px;
+    margin-top: 32px;
   }
 
   .arrival-ribbon {
-    grid-template-columns: 1fr;
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid rgba(246, 240, 223, 0.25);
   }
 
   .arrival-ribbon span {
-    min-height: 42px;
+    min-height: 46px;
+    padding: 0 10px;
+    border-bottom: 1px solid rgba(246, 240, 223, 0.14);
+  }
+  
+  .arrival-ribbon span:nth-child(even) {
+    border-right: none; /* Remove right border for the second column */
+  }
+
+  .arrival-ribbon span:last-child {
+    grid-column: 1 / -1; /* Center the odd 5th item across the bottom */
+    border-bottom: none;
   }
 
   .experience,
@@ -1284,11 +1309,17 @@ h3 {
   }
 
   .package-index {
-    margin-bottom: 120px;
+    margin-bottom: 24px;
   }
 
   .planner-board {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    max-width: none;
     padding: 24px;
+    margin-top: 24px;
   }
 
   .fleet-cinema {
@@ -1307,17 +1338,23 @@ h3 {
   .venue-scene {
     min-height: auto;
     padding-top: 64px;
-    padding-bottom: 260px;
+    padding-bottom: 64px;
+    display: flex;
+    flex-direction: column;
   }
 
+  .venue-scene::before,
   .venue-scene-image {
-    min-height: 340px;
+    display: none;
   }
 
   .venue-cloud {
-    left: 14px;
-    right: 14px;
-    bottom: 38px;
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    margin-top: 32px;
   }
 
   .timeline-grid article {
